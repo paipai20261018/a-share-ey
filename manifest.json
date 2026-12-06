@@ -1,0 +1,15 @@
+{
+  "name": "A股指数盈利收益率",
+  "short_name": "盈利收益率",
+  "description": "A股所有宽基/行业/主题指数的盈利收益率(1/PE)排行榜，按收益率从高到低排序",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7fa",
+  "theme_color": "#f5f7fa",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
