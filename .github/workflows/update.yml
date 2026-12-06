@@ -1,0 +1,30 @@
+name: 更新A股指数盈利收益率
+
+on:
+  schedule:
+    # UTC 时间；北京时间每天 15:30（A股收盘后30分钟）
+    - cron: '30 7 * * *'
+    # 备用：北京时间 20:30 再抓一次，确保当日数据入库
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 抓取数据
+        run: python fetch_data.py
+      - name: 提交变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet && echo "无变化" || git commit -m "chore: 自动更新指数盈利收益率 $(date -u +%Y-%m-%d)"
+          git push
